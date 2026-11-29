@@ -625,6 +625,7 @@ fn set_min_reports_emits_a_min_reports_updated_event_with_the_new_value() {
 #[test]
 fn policy_getters_are_readable_without_authorization() {
     let env = Env::default();
+    env.mock_all_auths();
     let admin = Address::generate(&env);
     let contract_id = env.register_contract(None, PriceOracle);
     let client = PriceOracleClient::new(&env, &contract_id);

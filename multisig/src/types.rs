@@ -1,4 +1,4 @@
-use soroban_sdk::{contracttype, Address, Bytes, BytesN, Env, Symbol, Val, Vec};
+use soroban_sdk::{contracttype, xdr::ToXdr, Address, Bytes, BytesN, Env, Symbol, Val, Vec};
 
 /// Domain separator mixed into every approval key and signed payload so an
 /// approval gathered for one contract instance, class, or network cannot be
