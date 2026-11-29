@@ -90,6 +90,7 @@ mod proptests {
     use super::*;
     use proptest::collection::vec;
     use proptest::prelude::*;
+    use std::format;
     use std::panic::{catch_unwind, AssertUnwindSafe};
 
     // Each case builds a fresh soroban Env, so this is the slowest suite;
@@ -160,7 +161,7 @@ mod proptests {
         #[test]
         fn keeps_a_majority_of_reports(values in reports(), k in k()) {
             let (_, _, _, count) = robust(&values, k).unwrap();
-            prop_assert!(count as usize >= values.len() / 2 + 1);
+            prop_assert!(count as usize > values.len() / 2);
         }
 
         /// A looser threshold never drops more reports.
