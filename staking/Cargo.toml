@@ -15,6 +15,7 @@ zenith-common = { workspace = true }
 
 [dev-dependencies]
 soroban-sdk = { workspace = true, features = ["testutils"] }
+event-spec = { path = "../tools/event-spec" }
 
 [features]
 testutils = ["soroban-sdk/testutils"]
